@@ -35,6 +35,7 @@ module Botan.Bindings.PubKey (
   , pattern BOTAN_PK_DILITHIUM
   , pattern BOTAN_PK_KYBER
   , pattern BOTAN_PK_MCELIECE
+  , pattern BOTAN_PK_ML_DSA
 
   , pattern BOTAN_XMSS_SHA2_10_256
   , pattern BOTAN_XMSS_SHA2_16_256
@@ -184,6 +185,7 @@ pattern BOTAN_PK_RSA
     ,   BOTAN_PK_KYBER
     -- ,   BOTAN_PK_SPHINCSPLUS
     ,   BOTAN_PK_MCELIECE
+    ,   BOTAN_PK_ML_DSA
     ::  (Eq a, IsString a) => a
 
 pattern BOTAN_PK_RSA            = "RSA"
@@ -203,6 +205,7 @@ pattern BOTAN_PK_DILITHIUM      = "Dilithium"
 pattern BOTAN_PK_KYBER          = "Kyber"
 -- pattern BOTAN_PK_SPHINCSPLUS    = "SPHINCS+"
 pattern BOTAN_PK_MCELIECE       = "McEliece"
+pattern BOTAN_PK_ML_DSA         = "ML-DSA"
 
 pattern BOTAN_XMSS_SHA2_10_256
     ,   BOTAN_XMSS_SHA2_16_256

@@ -65,6 +65,7 @@ module Botan.Low.PubKey (
   , pattern Dilithium
   , pattern Kyber
   , pattern McEliece
+  , pattern ML_DSA
 
   -- ** DLGroup
 
@@ -175,7 +176,8 @@ module Botan.Low.PubKey (
   , mkPubKeyLoad2_name
   , mkPubKeyLoad3
   , mkPubKeyLoad4
-
+  , mkPrivKeyLoadBytes_mldsa
+  , mkPubKeyLoadBytes_mldsa
   ) where
 
 import           Botan.Bindings.ConstPtr (ConstPtr (..))
@@ -330,6 +332,7 @@ pattern Dilithium   = BOTAN_PK_DILITHIUM
 pattern Kyber       = BOTAN_PK_KYBER
 -- pattern SPHINCSPlus = BOTAN_PK_SPHINCSPLUS
 pattern McEliece    = BOTAN_PK_MCELIECE
+pattern ML_DSA      = BOTAN_PK_ML_DSA
 
 type XMSSName = ByteString
 
@@ -840,3 +843,22 @@ withMany ::
   -> IO b
 withMany _withObject []         act = act []
 withMany withObject  (obj:objs) act = withObject obj $ \ cobj -> withMany withObject objs (act . (cobj:))
+
+
+mkPrivKeyLoadBytes_mldsa
+    :: (Ptr BotanPrivKey -> ConstPtr Word8 -> CSize -> ConstPtr CChar -> IO CInt)
+    -> ByteString -> ByteString -> IO PrivKey
+mkPrivKeyLoadBytes_mldsa load bytes name =
+    ByteString.useAsCStringLen bytes $ \ (bytesPtr, bytesLen) -> do
+        asCString name $ \ namePtr -> do
+            createPrivKey $ \ out ->
+                load out (ConstPtr (castPtr bytesPtr)) (fromIntegral bytesLen) (ConstPtr namePtr)
+
+mkPubKeyLoadBytes_mldsa
+    :: (Ptr BotanPubKey -> ConstPtr Word8 -> CSize -> ConstPtr CChar -> IO CInt)
+    -> ByteString -> ByteString -> IO PubKey
+mkPubKeyLoadBytes_mldsa load bytes name =
+    ByteString.useAsCStringLen bytes $ \ (bytesPtr, bytesLen) -> do
+        asCString name $ \ namePtr -> do
+            createPubKey $ \ out ->
+                load out (ConstPtr (castPtr bytesPtr)) (fromIntegral bytesLen) (ConstPtr namePtr)

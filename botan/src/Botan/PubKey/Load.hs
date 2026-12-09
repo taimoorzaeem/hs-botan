@@ -28,6 +28,10 @@ module Botan.PubKey.Load (
   , loadECDSAPrivKey
   , loadECDSAPubKey
 
+  -- * ML-DSA
+  , loadMLDSAPrivKey
+  , loadMLDSAPubKey
+
   -- * Ed25519
   , loadEd25519PrivKey
   , loadEd25519PubKey
@@ -115,6 +119,16 @@ loadECDSAPrivKey scalar curve_name = unsafePerformIO $ Low.privKeyLoadECDSA scal
 loadECDSAPubKey :: MP -> MP -> ByteString -> PubKey
 loadECDSAPubKey public_x public_y curve_name = unsafePerformIO $ Low.pubKeyLoadECDSA public_x public_y curve_name
 {-# NOINLINE loadECDSAPubKey #-}
+
+-- ML-DSA
+
+loadMLDSAPrivKey :: ByteString -> ByteString -> PrivKey
+loadMLDSAPrivKey privkey mldsa_mode = Low.privKeyLoadMLDSA privkey mldsa_mode
+{-# NOINLINE loadMLDSAPrivKey #-}
+
+loadMLDSAPubKey :: ByteString -> ByteString -> PubKey
+loadMLDSAPubKey pubkey mldsa_mode = Low.pubKeyLoadMLDSA pubkey mldsa_mode
+{-# NOINLINE loadMLDSAPubKey #-}
 
 -- Ed25519
 
