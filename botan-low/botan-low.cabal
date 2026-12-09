@@ -115,6 +115,7 @@ library
     Botan.Low.PubKey.Sign
     Botan.Low.PubKey.Verify
     Botan.Low.PubKey.X25519
+    Botan.Low.PubKey.MLDSA
     Botan.Low.PwdHash
     Botan.Low.RNG
     Botan.Low.SRP6

@@ -108,6 +108,7 @@ library
     Botan.Bindings.PubKey.Sign
     Botan.Bindings.PubKey.Verify
     Botan.Bindings.PubKey.X25519
+    Botan.Bindings.PubKey.MLDSA
     Botan.Bindings.PwdHash
     Botan.Bindings.RNG
     Botan.Bindings.SRP6
